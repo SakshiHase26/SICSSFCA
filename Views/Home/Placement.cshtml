@@ -1,0 +1,178 @@
+﻿@{
+    ViewBag.Title = "Placements";
+    ViewBag.HideBannerImage = true;
+    ViewBag.HideProfileSection = true;
+    
+}
+
+<!-- Bootstrap CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+
+<style>
+    body {
+        font-family: 'Arial', sans-serif;
+    }
+
+    /* Hero Section */
+   /* Hero Section */
+/* Hero Section */
+/* Hero Section */
+.hero-section {
+    position: relative;
+    width: 100%;
+    height: 100vh; /* Full-screen height */
+    overflow: hidden;
+    text-align: center;
+    color: white;
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+                url('@Url.Content("~/img/indira.png")') no-repeat center;
+    background-size: cover; /* Ensures the image covers the full section */
+    display: flex;
+    align-items: flex-start; /* Moves content to the top */
+    justify-content: center;
+    padding-top: 50px; /* Adds spacing from top */
+}
+
+/* Styling for the text */
+.hero-text {
+    font-size: 3rem;
+    font-weight: bold;
+    margin-top: 20px; /* Adjust spacing from the very top */
+}
+
+
+
+    /* Placement Companies Section */
+    .placement-grid {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+        margin-top: 40px;
+    }
+
+    .company-card {
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        width: 250px;
+        transition: transform 0.3s ease;
+    }
+
+        .company-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Fixed Size for All Images */
+        .company-card img {
+            width: 150px; /* Set width */
+            height: 100px; /* Set height */
+            object-fit: contain; /* Maintain aspect ratio */
+            display: block;
+            margin: 0 auto 10px; /* Center image */
+        }
+
+    /* Testimonials Section */
+    /* Testimonials Section - Improved Styling */
+    .testimonials {
+        background: linear-gradient(135deg, #f8f9fa, #e3eaf3); /* Gradient background */
+        padding: 80px 0;
+    }
+
+        .testimonials h2 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #2c3e50;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .testimonials p.text-muted {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 40px;
+        }
+
+    .testimonial-card {
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        max-width: 600px;
+        margin: auto;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .testimonial-card p {
+            font-size: 1.2rem;
+            font-style: italic;
+            color: #444;
+            margin-bottom: 15px;
+        }
+
+        .testimonial-card h5 {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #007bff;
+        }
+
+</style>
+
+<!-- Hero Section -->
+<div class="hero-section">
+    <div class="hero-text">Placements at Our College</div>
+</div>
+
+<!-- Placement Companies Section -->
+<div class="container my-5 text-center">
+    <h2 class="fw-bold">Top Recruiters</h2>
+    <p class="text-muted">Our students have secured jobs at top multinational companies.</p>
+
+    <div class="placement-grid">
+        <div class="company-card">
+            <img src="~/img/google.png" alt="Google">
+            <h5>Google</h5>
+            <p>Top packages offered</p>
+        </div>
+        <div class="company-card">
+            <img src="~/img/microsoft.png" alt="Microsoft">
+            <h5>Microsoft</h5>
+            <p>Excellent career opportunities</p>
+        </div>
+        <div class="company-card">
+            <img src="~/img/amezon.png" alt="Amazon">
+            <h5>Amazon</h5>
+            <p>Great work culture</p>
+        </div>
+        <div class="company-card">
+            <img src="~/img/infosys.png" alt="Infosys">
+            <h5>Infosys</h5>
+            <p>Industry-leading training</p>
+        </div>
+    </div>
+</div>
+
+<!-- Testimonials Section -->
+<div class="testimonials">
+    <div class="container text-center">
+        <h2 class="fw-bold">Success Stories</h2>
+        <p class="text-muted">Hear from our placed students</p>
+
+        <div class="testimonial-card">
+            <p>"Thanks to our college's placement cell, I secured my dream job at Google! The training and support were invaluable."</p>
+            <h5>- Rahul Sharma</h5>
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>

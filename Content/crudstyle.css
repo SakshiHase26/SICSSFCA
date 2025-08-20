@@ -1,0 +1,247 @@
+﻿/* Edit Button */
+.btn-edit {
+    background-color: #ffc107; /* Amber color */
+    color: white;
+    border: none;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.btn-edit:hover {
+    background-color: #ffb300; /* Darker amber */
+    transform: scale(1.1); /* Slight zoom effect */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Details Button */
+.btn-details {
+    background-color: #17a2b8; /* Cyan color */
+    color: white;
+    border: none;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.btn-details:hover {
+    background-color: #138496; /* Darker cyan */
+    transform: scale(1.1); /* Slight zoom effect */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* General Button Styles for Consistency */
+.btn {
+    padding: 8px 12px;
+    font-size: 14px;
+    cursor: pointer;
+    text-align: center;
+}
+
+/* Animation for Click */
+.btn:active {
+    transform: scale(0.95); /* Slight shrink on click */
+}
+
+/* Delete Button (Optional Enhancement) */
+.btn-danger:hover {
+    background-color: #c82333; /* Darker red */
+    transform: scale(1.1); /* Slight zoom effect */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+/* Page Layout */
+body {
+    font-family: 'Arial', sans-serif;
+    background: white;
+    color: #333;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 3px;
+    text-align: left !important;
+    color: #333;
+}
+
+.login-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 20px;
+}
+
+.login-container {
+    display: flex;
+    max-width: 900px;
+    width: 50%;
+    gap: 30px;
+    justify-content: space-between;
+   
+}
+
+.login-form {
+    flex: 2;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 10px;
+    box-shadow: 0px 8px 30px rgba(0, 0, 0, 0.2);
+    margin-left: 0;
+}
+
+h4 {
+    margin-bottom: 20px;
+    color: #4e54c8;
+    text-align: center;
+    font-weight: bold;
+}
+
+.form-check {
+    margin-top: 10px;
+}
+
+.form-check-input {
+    margin-right: 5px;
+}
+
+.text-center {
+    text-align: center;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+.animate-fade-in {
+    animation: fadeIn 1s ease-out;
+}
+
+.animate-title {
+    animation: fadeIn 1.5s ease-out;
+}
+
+.animate-button {
+    animation: bounce 2s infinite;
+}
+.form-label {
+    display: block; /* Ensure the label takes up full width */
+    margin-bottom: 3px; /* Add spacing below the label */
+    /* Optional: make the label stand out */
+    text-align: left; /* Ensure left alignment */
+    color: #333; /* Optional: Define label color */
+}
+.card {
+    background-color: #ffffff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.form-label {
+    font-weight: 500;
+    font-size: 14px;
+}
+
+.form-control {
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+.btn-primary {
+    background-color: #007bff;
+    border-color: #007bff;
+}
+
+.btn-link {
+    color: #007bff;
+    text-decoration: none;
+}
+
+    .btn-link:hover {
+        text-decoration: underline;
+    }
+
+.text-center {
+    text-align: center;
+}
+/*.table {
+    background-color: #27626e !important;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.table th, .table td {
+    vertical-align: middle;
+    text-align: center;
+    padding: 10px 15px;
+}
+
+    .table th {
+        font-weight: 600;
+        background-color: #27626e;
+        color: white;
+    }
+
+.table td {
+    font-size: 14px;
+}
+
+.table-striped tbody tr:nth-child(odd) {
+    background-color: #f9f9f9;
+}
+
+.table-hover tbody tr:hover {
+    background-color: #e9ecef;
+}
+
+.btn-group .btn {
+    margin: 0 5px;
+}
+*/
+.table th {
+    font-weight: 600;
+    background-color: #27626e;
+    color: white;
+}
+
+@media print {
+    .no-print,
+    .navbar, /* Assuming your navbar has the class "navbar" */
+    header, /* Hides header if present */
+    footer { /* Hides footer if present */
+        display: none !important;
+    }
+
+    #printArea {
+        text-align: center;
+    }
+
+        #printArea img {
+            margin: 0 auto;
+            display: block;
+        }
+
+    @page {
+        margin: 0;
+    }
+
+    body {
+        margin: 1cm;
+    }
+
+}

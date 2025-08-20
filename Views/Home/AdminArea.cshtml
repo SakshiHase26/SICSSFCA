@@ -1,0 +1,488 @@
+﻿@using Microsoft.AspNet.Identity
+
+@{
+    //ViewBag.Title = "Dashboard";
+    ViewBag.HideBannerImage = true;
+    ViewData["HideNavbar"] = true;
+
+    Layout = null;
+
+
+}
+@if (User.IsInRole("Admin"))
+{
+
+    <!DOCTYPE html>
+    <html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Responsive Admin Dashboard | Korsat X Parmaga</title>
+        <!-- ======= Styles ====== -->
+        <link href="~/Content/Dash1.css" rel="stylesheet" />
+        @*<link href="~/Content/footer.css" rel="stylesheet" />*@
+    </head>
+    <style>
+    body, html {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    height: 100%;
+}
+.wrapper {
+    display: flex;
+    flex-direction: row;
+    min-height: 100vh;
+}
+.content {
+    flex: 1;
+}
+.footer-container {
+    flex-shrink: 0;
+}
+
+
+/* Footer Background */
+.somi.bgColor5 {
+    background: #bfbfbf;
+    text-align: center;
+    padding: 10px 0;
+    color: #333;
+    width: 100%;
+}
+
+        
+
+    </style>
+
+    <body>
+        <!-- =============== Navigation ================ -->
+
+        <div class="container">
+            <div class="wrapper">
+                <div class="navigation">
+                    <ul>
+                        <li>
+                            <a class="navbar-brand" href="/">
+                                <img src="~/img/indira clg logo.jpg" class="logo" alt="ICCS Logo">
+
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#">
+                                <span class="icon">
+                                    <ion-icon name="home-outline"></ion-icon>
+                                </span>
+                                <span class="title">Dashboard</span>
+                            </a>
+                        </li>
+
+
+                        <li>
+                            <a href="@Url.Action("List", "Student")" class="nav-link">
+                                <span class="icon">
+                                    <ion-icon name="people-outline"></ion-icon>
+                                </span>
+                                <span class="title">Students</span>
+                            </a>
+                        </li>
+
+
+                        @*<li>
+                            <a href="@Url.Action("ListClass", "Class")" class="nav-link">
+                                <span class="icon">
+                                    <ion-icon name="chatbubble-outline"></ion-icon>
+                                </span>
+                                <span class="title">Classes</span>
+                            </a>
+                        </li>*@
+
+                        <li>
+                            <a href="@Url.Action("List", "AccessLogs")" class="nav-link">
+                                <span class="icon">
+                                    <ion-icon name="help-outline"></ion-icon>
+                                </span>
+                                <span class="title">AccessLog</span>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="@Url.Action("List", "Attendance")" class="nav-link">
+                                <span class="icon">
+                                    <ion-icon name="settings-outline"></ion-icon>
+                                </span>
+                                <span class="title">Student Attendance</span>
+                            </a>
+                        </li>
+
+                        @*<li>
+                            <a href="@Url.Action("QRCodeScanner", "Student")" class="nav-link">
+                                <span class="icon">
+                                    <ion-icon name="lock-closed-outline"></ion-icon>
+                                </span>
+                                <span class="title">Scan QR</span>
+                            </a>
+                        </li>*@
+                        @*<li>
+                            <a href="@Url.Action("GetStudentReport", "Student")" class="nav-link">
+                                <span class="icon">
+                                    <ion-icon name="lock-closed-outline"></ion-icon>
+                                </span>
+                                <span class="title">Generate Report</span>
+                            </a>
+                        </li>*@
+
+                        <li>
+                            @using (Html.BeginForm("LogOff", "Account", FormMethod.Post, new { id = "logoutForm" }))
+                            {
+                                @Html.AntiForgeryToken()
+                                <a href="javascript:void(0)" onclick="document.getElementById('logoutForm').submit();" class="nav-link">
+                                    <span class="icon">
+                                        <ion-icon name="log-out-outline"></ion-icon>
+                                    </span>
+                                    <span class="title">Sign Out</span>
+                                </a>
+                            }
+                        </li>
+
+
+
+                    </ul>
+                </div>
+
+                <!-- ========================= Main ==================== -->
+                <div class="main">
+                    <div class="topbar">
+                        <div class="toggle menu-btn">
+                            <ion-icon name="menu-outline"></ion-icon>
+                        </div>
+
+                        @*<div class="search">
+                            <label>
+                                <input type="text" placeholder="Search here">
+                                <ion-icon name="search-outline"></ion-icon>
+                            </label>
+                        </div>*@
+
+                        @*<div class="user">
+                            <img src="~/img/customer01.jpg" alt="">
+                        </div>*@
+                        <div class="profile-section">
+                            <div class="user">
+                                <a class="nav-link" href="@Url.Action("Index", "Manage")"><img src="~/img/customer01.jpg" alt="User Image" class="profile-img" /></a>
+                            </div>
+
+                            <div class="user-info">
+                                @*<span class="greeting">Hello, @User.Identity.Name!</span>*@
+                                <span class="greeting"> <a class="nav-link" href="@Url.Action("Index", "Manage")">Hello @User.Identity.Name!</a></span>
+
+                                <!-- Three Dots Button -->
+                                <div class="dropdown">
+                                    <button class="dots-btn" onclick="toggleDropdown()">&#8286;</button>
+                                    <div class="dropdown-content" id="dropdownMenu">
+                                        <a href="javascript:document.getElementById('logoutForm').submit()">Log Out</a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Logout Form -->
+                            <form id="logoutForm" action="@Url.Action("Logout", "Account")" method="post">
+                                @Html.AntiForgeryToken()
+                            </form>
+
+
+                        </div>
+                    </div>
+                    <!-- ======================= Cards ================== -->
+
+                    <div class="cardBox">
+                        <div class="card">
+                            <div>
+                                <div class="numbers" id="totalUsers">@ViewBag.TotalUsers</div>
+                                <div class="cardName">Students</div>
+                            </div>
+                        </div>
+
+                        @*<div class="card">
+                            <div>
+                                <div class="numbers" id="totalClasses">@ViewBag.TotalClasses</div>
+                                <div class="cardName">Classes</div>
+                            </div>
+                        </div>*@
+
+                        <div class="card">
+                            <div>
+                                <div class="numbers" id="totalIDCards">@ViewBag.TotalLog</div>
+                                <div class="cardName">AccessLog</div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div>
+                                <div class="numbers" id="totalAttendance">@ViewBag.TotalAttendance</div>
+                                <div class="cardName">Attendance</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="chart-wrapper">
+                        <div class="chart-containerone">
+                            <canvas id="attendanceChart"></canvas>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="attendancePieChart"></canvas>
+                        </div>
+                    </div>
+
+
+
+
+                </div>
+
+            </div>
+
+        </div>
+        <div class="clearfix"></div>
+        <div class="footer-container">
+            <div class="col-md-12 somi bgColor5" style="background: #bfbfbf;">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <p style="margin-bottom: 0;">
+                                © 2025. Indira College of Commerce & Science, Pune. &nbsp;&nbsp;
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="blackBg1"></div>
+        
+
+
+
+        <!-- Include jQuery -->
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+        <!-- Include Chart.js -->
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <script>
+            @*$(document).ready(function () {
+        $.ajax({
+        url: '@Url.Action("GetAttendanceChartData", "Home")',
+        type: 'GET',
+        dataType: 'json',
+        success: function (data) {
+        var classNames = [];
+        var presentCounts = [];
+        var absentCounts = [];
+        var totalPresent = 0;
+        var totalAbsent = 0;
+
+        data.forEach(function (item) {
+        classNames.push(item.ClassName);
+        presentCounts.push(item.Present);
+        absentCounts.push(item.Absent);
+        totalPresent += item.Present;
+        totalAbsent += item.Absent;
+        });
+
+        // 🔹 Bar Chart: Class-wise Attendance
+        var ctx = document.getElementById('attendanceChart').getContext('2d');
+        new Chart(ctx, {
+        type: 'bar',
+        data: {
+        labels: classNames,
+        datasets: [
+        {
+        label: 'Present',
+        backgroundColor: 'rgba(54, 162, 235, 0.7)',
+        data: presentCounts
+        },
+        {
+        label: 'Absent',
+        backgroundColor: 'rgba(255, 99, 132, 0.7)',
+        data: absentCounts
+        }
+        ]
+        },
+        options: {
+        responsive: true,
+        scales: { y: { beginAtZero: true } }
+        }
+        });
+
+        // 🔹 Pie Chart: Overall Attendance
+        new Chart(document.getElementById('attendancePieChart').getContext('2d'), {
+        type: 'pie',
+        data: {
+        labels: ['Present', 'Absent'],
+        datasets: [{
+        data: [totalPresent, totalAbsent],
+        backgroundColor: ['rgba(54, 162, 235, 0.7)', 'rgba(255, 99, 132, 0.7)']
+        }]
+        },
+        options: { responsive: true }
+        });
+
+        },
+        error: function () {
+        console.error("Error fetching attendance data.");
+        }
+        });
+        });*@
+
+$(document).ready(function () {
+    $.ajax({
+        url: '@Url.Action("GetAttendanceChartData", "Home")',
+        type: 'GET',
+        dataType: 'json',
+        success: function (data) {
+            var classNames = [];
+            var attendanceCounts = [];
+            var colors = [
+                'rgba(54, 162, 235, 0.7)',  // Blue
+                'rgba(255, 99, 132, 0.7)',  // Red
+                'rgba(255, 206, 86, 0.7)',  // Yellow
+                'rgba(75, 192, 192, 0.7)',  // Teal
+                'rgba(153, 102, 255, 0.7)', // Purple
+                'rgba(255, 159, 64, 0.7)'   // Orange
+            ];
+
+            data.forEach(function (item) {
+                classNames.push(item.ClassName);
+                attendanceCounts.push(item.Present); // Use Present count for each class
+            });
+
+            // 🔹 Generate Bar Chart: Class-wise Attendance
+            var ctx = document.getElementById('attendanceChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: classNames,
+                    datasets: [
+                        {
+                            label: 'Present',
+                            backgroundColor: 'rgba(54, 162, 235, 0.7)',
+                            data: attendanceCounts
+                        }
+                    ]
+                },
+                options: { responsive: true, scales: { y: { beginAtZero: true } } }
+            });
+
+            // 🔹 Generate Pie Chart: Attendance distribution per class
+            new Chart(document.getElementById('attendancePieChart').getContext('2d'), {
+                type: 'pie',
+                data: {
+                    labels: classNames,
+                    datasets: [{
+                        data: attendanceCounts, // Using Present count for each class
+                        backgroundColor: colors.slice(0, classNames.length) // Assign colors dynamically
+                    }]
+                },
+                options: { responsive: true }
+            });
+        },
+        error: function () {
+            console.error("Error fetching attendance data.");
+        }
+    });
+});
+        </script>
+
+
+        <!-- =========== Scripts =========  -->
+        <script type="module" src="https://cdn.jsdelivr.net/npm/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+        <script nomodule src="https://cdn.jsdelivr.net/npm/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+
+
+
+        <script src="~/Scripts/dash.js"></script>
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+        <script>
+   function refreshDashboard() {
+    $.ajax({
+        url: '@Url.Action("GetDashboardCounts", "Home")', // Make sure DashboardController exists!
+        type: 'GET',
+        success: function (data) {
+            $("#totalUsers").text(data.totalUsers);
+            $("#totalIDCards").text(data.totalIDCards);
+            $("#totalAttendance").text(data.totalAttendance);
+        },
+        error: function (xhr, status, error) {
+            console.error("Error fetching dashboard counts:", error);
+        }
+    });
+}
+
+
+// Function to animate number change
+function animateCount($element, newValue) {
+    let currentVal = parseInt($element.text()) || 0;
+    $({ Counter: currentVal }).animate({ Counter: newValue }, {
+        duration: 1000,
+        easing: 'swing',
+        step: function () {
+            $element.text(Math.floor(this.Counter));
+        },
+        complete: function () {
+            $element.text(newValue);
+        }
+    });
+}
+
+// Auto-refresh every 5 seconds
+setInterval(refreshDashboard, 5000);
+        </script>
+
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                let toggle = document.querySelector(".toggle");
+                let body = document.querySelector("body");
+
+                toggle.addEventListener("click", function () {
+                    body.classList.toggle("active"); // Ensure CSS handles this class
+                });
+            });
+
+
+
+
+        </script>
+        <script>
+            function toggleDropdown() {
+                document.getElementById("dropdownMenu").classList.toggle("show");
+            }
+
+            // Close dropdown when clicking outside
+            window.onclick = function (event) {
+                if (!event.target.matches('.dots-btn')) {
+                    var dropdowns = document.getElementsByClassName("dropdown-content");
+                    for (var i = 0; i < dropdowns.length; i++) {
+                        var openDropdown = dropdowns[i];
+                        if (openDropdown.classList.contains('show')) {
+                            openDropdown.classList.remove('show');
+                        }
+                    }
+                }
+            };
+
+        </script>
+
+
+        <!-- ====== ionicons ======= -->
+        <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+        <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+       
+
+    </body>
+
+</html>
+}
+
+

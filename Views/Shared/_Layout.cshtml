@@ -1,0 +1,326 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title</title>
+    <!-- Linking to your custom stylesheet -->
+    <link href="~/Content/StyleSheet1.css" rel="stylesheet" type="text/css">
+    <link href="~/Content/layout.css" rel="stylesheet" type="text/css">
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/Content/about.css" rel="stylesheet" />
+
+   
+    <link href="~/Content/footer.css" rel="stylesheet" />
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <!-- jQuery and Bootstrap JS -->
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css">
+    
+
+</head>
+<body>
+    @if (ViewData["HideNavbar"] == null || !(bool)ViewData["HideNavbar"])
+    {
+        <!-- Navbar Section -->
+        <nav class="navbar navbar-expand-lg navbar-light bg-light">
+            <div class="container-fluid">
+                <!-- Logo on the left -->
+                <a class="navbar-brand d-flex align-items-center" href="/">
+                    <img src="/img/ICCS-Logo.png" alt="ICCS Logo" height="40">
+                </a>
+
+                <!-- Mobile Toggle Button -->
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Navigation Links -->
+                <div class="collapse navbar-collapse justify-content-between" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+
+                        <li>
+                            <a href="@Url.Action("QRCodeScanner", "Student")" class="nav-link qr-button">
+                                <span class="icon">
+                                    <ion-icon name="qr-code-outline"></ion-icon>
+                                </span>
+                                <span class="title">Scan QR</span>
+                            </a>
+                        </li>
+
+                        <!-- Login Partial -->
+                        <li class="nav-item">@Html.Partial("_LoginPartial")</li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+
+        <!-- Marquee Section (optional) -->
+        <div class="marquee-bg">
+            <div class="container-fluid marquee-in">
+                <div class="col-md-12">
+                    <marquee behavior="scroll" direction="left" onmouseover="this.stop();" onmouseout="this.start();">
+                        <p class="text-justify">
+                            <b>
+                                <span><b style="color:#000 !important"><a href="assets/pdf/(Computer-science)-ICCS-National-Conferance-2025.pdf" target="_blank" style="color:#000 !important">Upcoming National and Student Conference in Computer Science and Applications</a></b></span>&nbsp; |
+                                <span><b style="color:#000 !important"><a href="assets/pdf/Commerce-ICCS-National-Conferance-2025.pdf" target="_blank" style="color:#000 !important">&nbsp; Upcoming National and Student Conference in Commerce and Management</a></b></span>&nbsp; |
+                                AICTE Approved BBA &amp; BCA Courses&nbsp;&nbsp;&nbsp;|
+                                Affiliated to Savitribai Phule Pune University, ‘NAAC-A’ Accredited Under CGPA and
+                                "Autonomous Status by UGC, New Delhi."&nbsp;&nbsp;&nbsp;|
+                                National Institutional Ranking Framework (NIRF) Ranking Participation&nbsp;&nbsp;&nbsp;|
+                                Ranked Among top institutes by India Today, Economic Times and Outlook
+                            </b>
+                        </p>
+                    </marquee>
+                </div>
+            </div>
+        </div>
+    } <div class="body-content main-content">
+        @RenderBody() <!-- This is where the page content will be injected -->
+    </div>
+    <!-- Banner Image Section - Only shown if it's not the Login Page -->
+    @if (ViewBag.HideBannerImage == null || (bool)ViewBag.HideBannerImage == false)
+    {
+        <div class="position-relative sky-background">
+            <img src="~/img/indira.png" alt="Indira College of Commerce and Science, Pune" class="college-image">
+
+
+            <p class="college-text college-title">Indira College of<br> Commerce and Science, Pune</p>
+        </div>
+
+    }
+    @if (ViewBag.HideProfileSection == null || (bool)ViewBag.HideProfileSection == false)
+    {
+        <div class="profile-container">
+            <div class="profile-card">
+                <img src="~/img/JP.jpeg" alt="Dr. Janardan Pawar">
+                <div class="profile-info">
+                    <h3>Dr. Janardan Pawar</h3>
+                    <p>Principal and Head-Department of Computer Science,<br>Indira College of Commerce and Science</p>
+                </div>
+            </div>
+
+            <div class="profile-card">
+                <img src="~/img/Prof.Shivendu-Bhushan.jpg" alt="Dr. Shivendu Bhushan">
+                <div class="profile-info">
+                    <h3>Dr. Shivendu Bhushan</h3>
+                    <p>Vice-Principal and Head of the Department - BBA -CA,<br>Indira College of Commerce & Science</p>
+                </div>
+            </div>
+
+            <div class="profile-card">
+                <img src="~/img/Thomson.jpg" alt="Dr. Nalanda Wani">
+                <div class="profile-info">
+                    <h3>Dr. Thomson</h3>
+                    <p>Head of Department - Commerce & Research Center (Commerce),<br>Indira College of Commerce & Science</p>
+                </div>
+            </div>
+        </div>
+    }
+    @*<a href="#" class="enquiry-btn">Enquire Now</a>*@
+    @if (ViewBag.HideFooter == null || (bool)ViewBag.HideFooter == false)
+    {
+        <div class="col-md-12 somi bgColor4 hidemob" style="background: #27626e;">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-3" style="color:#fff;">
+                        <p class="titleNewNLine whiteText"><b>Address</b></p>
+                        <p style="color:#fff;">‘Dhruv’, 89/2A, New Pune-Mumbai Highway, Tathwade, Pune – 411033, India.</p>
+                        <p style="color:#fff;"><b>Phone Number:</b></p>
+                        <ul class="" style="color:#fff; padding:0">
+                            <li style="color: #fff;">
+                                <b>Computer Science and Application:</b> <br>
+                                <a href="tel:02066759" style="color: #fff;">+91 020 66759634</a>
+                                <a href="tel:02066759507" style="color: #ffff;">507</a> /
+                                <a href="tel:02066759634" style="color: #fff;">504</a>
+                            </li>
+                            <br>
+                            <li>
+                                <b>Commerce &amp; Management:</b> <br>
+                                <a href="tel:02066759646" style="color: #fff;">+91 020 66759646</a>
+                                <a href="tel:02066759523" style="color: #ffff;">523</a>
+                                <a href="tel:02066759637" style="color: #ffff;">637</a>
+                                <a href="tel:02066759516" style="color: #fff;">516</a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="col-md-3" style="color:#fff;">
+                        <p class="titleNewNLine whiteText"><b>Email</b></p>
+                        <ul class="" style="color:#fff; padding:0">
+                            <li style="color:#fff;">
+                                <b>Computer Science and Application:</b> <br>
+                                <a href="mailto:janardanp@iccs.ac.in" target="_blank" style="color: #ffff;">janardanp@iccs.ac.in</a>
+                                <a href="mailto:shivendu@iccs.ac.in" target="_blank" style="color: #ffff;">shivendu@iccs.ac.in</a>
+                            </li>
+                            <br>
+                            <li style="color:#fff;">
+                                <b>Commerce &amp; Management:</b> <br>
+                                <a href="mailto:thomson.varghese@iccs.ac.in" target="_blank" style="color: #ffff;">thomson.varghese@iccs.ac.in</a>
+                                <a href="mailto:nalanda.wani@iccs.ac.in" target="_blank" style="color: #ffff;">nalanda.wani@iccs.ac.in</a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="col-md-3">
+                        <p class="titleNewNLine whiteText fe">Featured Links</p>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <p><a href="https://iccs.ac.in/" class="link-style">Home</a></p>
+                                <p><a href="https://iccs.ac.in/shree-chanakya-education-society" class="link-style">About Us</a></p>
+                                <p><a href="https://iccs.ac.in/best-bsc-computer-science-college-in-pune" class="link-style">Courses</a></p>
+                                <p><a href="https://iccs.ac.in/best-bba-computer-application-college-pune" class="link-style">Admissions</a></p>
+                                <p><a href="https://iccs.ac.in/placement-committee" class="link-style">Placements</a></p>
+                                <p><a href="https://iccs.ac.in/refund-policy" class="link-style">Refund Policy</a></p>
+                                <p><a href="https://iccs.ac.in/term-conditions" class="link-style">Terms & Conditions</a></p>
+                            </div>
+                            <div class="col-md-6">
+                                <p><a href="https://iccs.ac.in/foreign-students-testimonials" class="link-style">Alumni</a></p>
+                                <p><a href="https://iccs.ac.in/ContactUs" class="link-style">Contact Us</a></p>
+                                <p><a href="https://iccs.ac.in/virtual-teaching-learning" class="link-style">Virtual Teaching Learning</a></p>
+                                <p><a href="https://iccs.ac.in/sitemap.xml" class="link-style">XML Site Map</a></p>
+                                <p><a href="https://sites.google.com/site/iccslibraryp" class="link-style">Library</a></p>
+                                <p><a href="https://iccs.ac.in/privacy-policy" class="link-style">Privacy Policy</a></p>
+                                <p><a href="https://iccs.ac.in/assets/pdf/mandatory-disclosure.pdf" target="_blank" class="link-style">Mandatory Disclosure</a></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3 text-center">
+                        <img src="https://iccs.ac.in/assets/images/newfooterlogo.png" class="footer-logo">
+                        <div class="social-icons">
+                            <a href="https://www.facebook.com/iccs.ac.in/" target="_blank"><img src="https://iccs.ac.in/assets/images/iccs-fb.png"></a>
+                            <a href="https://www.instagram.com/iccs_pune/" target="_blank"><img src="https://iccs.ac.in/assets/images/insta-iccs.png"></a>
+                            <a href="https://twitter.com/igipune" target="_blank"><img src="https://iccs.ac.in/assets/images/iccs-twitter.png"></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="clearfix"></div>
+        <div class="col-md-12 somi bgColor5" style="background: #bfbfbf;">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-12">
+                        <p style="margin-bottom: 0;">
+                            © 2025. Indira College of Commerce & Science, Pune. &nbsp;&nbsp;
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="blackBg1"></div>
+    }
+
+    <!-- Page Content -->
+    <!-- Scripts -->
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @RenderSection("scripts", required: false)
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+<style>
+
+
+
+    .navbar {
+        background-color: #27626e !important;
+        padding: 1rem;
+    }
+
+    .navbar-brand img {
+        height: 60px;
+    }
+
+    .navbar-nav .nav-link {
+        color: #fff !important;
+        font-weight: 500;
+        padding: 0.5rem 1rem;
+        transition: all 0.3s ease;
+    }
+
+        .navbar-nav .nav-link:hover {
+            background-color: #0a9396;
+            border-radius: 5px;
+        }
+
+    .btn-custom {
+        background-color: #94d2bd;
+        color: #005f73;
+        font-weight: bold;
+        padding: 0.5rem 1rem;
+        border: none;
+        border-radius: 5px;
+        transition: all 0.3s ease;
+    }
+
+        .btn-custom:hover {
+            background-color: #e9d8a6;
+            color: #001219;
+        }
+
+    /* Marquee Section */
+    .marquee-bg {
+        background-color: #e9d8a6;
+        padding: 10px 0;
+    }
+
+    .marquee-in p {
+        margin: 0;
+    }
+
+    .college-image {
+        width: 100%;
+        height: auto;
+    }
+
+    /*.college-text {
+        position: absolute;
+        top: 5%;
+        left: 5%;
+        font-size: 3rem;
+        font-weight: bold;
+        color: white;
+    }*/
+    /* About Us Button Styling */
+
+    /* Stylish About Us Button */
+    /* Stylish Gradient Button */
+    /* Elegant White Button */
+    /* About Us Button */
+    /* About Us Button */
+
+    /* Navbar Links Styling */
+    /* Navbar Links Styling */
+
+    .nav-links {
+        display: flex;
+        justify-content: center;
+        gap: 20px; /* Adjust the space between buttons */
+        margin-top: 20px;
+    }
+
+        .nav-links a {
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            /* Change color as needed */
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+            .nav-links a:hover {
+                background-color: #0056b3;
+            }
+</style>
+</html>

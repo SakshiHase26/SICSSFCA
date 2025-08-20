@@ -1,0 +1,85 @@
+﻿@model WebApplication6.Models.StudentReportViewModel
+
+@{
+    ViewBag.Title = "Student Dashboard";
+    ViewBag.HideBannerImage = true;
+    ViewBag.HideProfileSection = true;
+}
+<style>
+    .stylish-btn1 {
+        background-color: #007BFF;
+        color: white;
+        border: none;
+        padding: 8px 15px;
+        font-size: 16px;
+        border-radius: 5px;
+        transition: 0.3s ease-in-out;
+        text-decoration: none;
+        display: inline-block;
+        margin: 10px 0 0 10px;
+    }
+
+        .stylish-btn1:hover {
+            background-color: #0056b3;
+            color: white;
+        }
+</style>
+
+<link href="~/Content/studreport.css" rel="stylesheet" />
+<!-- Back to Dashboard Button -->
+<div class="mb-3">
+    <a href="@Url.Action("AdminArea", "Home")" class="btn stylish-btn1">
+        &#8592; Back to Dashboard
+    </a>
+</div>
+
+<div class="container mt-4">
+    <h2 class="text-center stylish-heading">Student Dashboard</h2>
+
+    <div class="card stylish-card">
+        <h4 class="text-center mb-3">
+            <strong>Student:</strong> <span id="studentName">@Model.StudentName</span>
+        </h4>
+        <div class="row">
+            <div class="col-md-6">
+                <p><strong>Class:</strong> <span id="studentClass">@Model.Class</span></p>
+            </div>
+            <div class="col-md-6">
+                <p><strong>Total Present Days:</strong> <span id="totalPresent">@Model.TotalPresentDays</span></p>
+            </div>
+            <div class="col-md-6">
+                <p><strong>Total Working Days:</strong> <span id="totalDays">@Model.TotalWorkingDays</span></p>
+            </div>
+            <div class="col-md-6">
+                <p><strong>Attendance Percentage:</strong> <span id="attendancePercentage">@Model.AttendancePercentage%</span></p>
+            </div>
+        </div>
+    </div>
+
+    <h3 class="text-center mt-5 stylish-heading">Attendance Records</h3>
+    <p id="loadingMessage" class="text-center text-info stylish-loading" style="display: none;">Loading...</p>
+
+    <div class="table-responsive">
+        <table class="table stylish-table text-center">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody id="attendanceTable">
+                @foreach (var record in Model.AttendanceRecords)
+                {
+                    <tr>
+                        <td>@record.EntryTime</td>
+                        <td>@record.Status</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <div class="text-center mt-4">
+        <a href="@Url.Action("ExportStudentReportPDF", "Student", new { studentId = Model.StudentID })" class="btn stylish-btn">Download PDF</a>
+        <a href="@Url.Action("ExportStudentReportExcel", "Student", new { studentId = Model.StudentID })" class="btn stylish-btn">Download Excel</a>
+    </div>
+</div>

@@ -1,0 +1,148 @@
+﻿@{
+    ViewBag.Title = "Attendance Report";
+    ViewBag.HideBannerImage = true;
+    ViewBag.HideProfileSection = true;
+    //ViewData["HideFooter"] = true;
+    //ViewData["HideNavbar"] = true;
+}
+<style>
+    .stylish-btn1 {
+        background-color: #007BFF;
+        color: white;
+        border: none;
+        padding: 8px 15px;
+        font-size: 16px;
+        border-radius: 5px;
+        transition: 0.3s ease-in-out;
+        text-decoration: none;
+        display: inline-block;
+        margin:10px 0 0 10px;
+    }
+
+        .stylish-btn1:hover {
+            background-color: #0056b3;
+            color: white;
+        }
+</style>
+
+<link href="~/Content/studreport.css" rel="stylesheet" />
+<!-- Back to Dashboard Button -->
+<div class="mb-3">
+    <a href="@Url.Action("AdminArea", "Home")" class="btn stylish-btn1">
+        &#8592; Back to Dashboard
+    </a>
+</div>
+
+<!-- Search Section -->
+<div class="container mt-4">
+    <div class="row justify-content-center mb-4">
+        <div class="col-md-4">
+            <input type="date" id="searchDate" class="form-control stylish-input" />
+        </div>
+        <div class="col-md-2 text-center">
+            <button class="btn stylish-btn w-100" onclick="searchReport()">Search</button>
+        </div>
+    </div>
+
+    <!-- Student Details Card -->
+    <div class="card stylish-card">
+        <h4 class="text-center mb-3">
+            <strong>Student:</strong> <span id="studentName">@Model.StudentName</span>
+        </h4>
+        <div class="row">
+            <div class="col-md-6">
+                <p><strong>Class:</strong> <span id="studentClass">@Model.Class</span></p>
+            </div>
+            <div class="col-md-6">
+                <p><strong>Total Present Days:</strong> <span id="totalPresent">@Model.TotalPresentDays</span></p>
+            </div>
+            <div class="col-md-6">
+                <p><strong>Total Working Days:</strong> <span id="totalDays">@Model.TotalWorkingDays</span></p>
+            </div>
+            <div class="col-md-6">
+                <p><strong>Attendance Percentage:</strong> <span id="attendancePercentage">@Model.AttendancePercentage%</span></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Attendance Records -->
+    <h3 class="text-center mt-5 mb-3 stylish-heading">Attendance Records</h3>
+    <p id="loadingMessage" class="text-center text-info stylish-loading" style="display: none;">Loading...</p>
+
+    <div class="table-responsive">
+        <table class="table stylish-table text-center">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody id="attendanceTable">
+                @foreach (var record in Model.AttendanceRecords)
+                {
+                    <tr>
+                        <td>@record.EntryTime</td>
+                        <td>@record.Status</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <div class="text-center mt-4">
+        <a href="@Url.Action("ExportStudentReportPDF", "Student", new { studentId = Model.StudentID })" class="btn stylish-btn">Download PDF</a>
+        <a href="@Url.Action("ExportStudentReportExcel", "Student", new { studentId = Model.StudentID })" class="btn stylish-btn">Download Excel</a>
+    </div>
+</div>
+
+<!-- Custom CSS for Styling -->
+
+
+<script>
+    function searchReport() {
+        var date = document.getElementById("searchDate").value;
+        var studentId = @Model.StudentID; // Get student ID from Razor Model
+
+        if (!date) {
+            alert("Please select a date!");
+            return;
+        }
+
+        // Show loading message
+        document.getElementById("loadingMessage").style.display = "block";
+
+        fetch(`/Student/GetStudentReport?studentId=${studentId}&specificDate=${date}`)
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById("loadingMessage").style.display = "none"; // Hide loading
+
+                if (!data.success) {
+                    alert(data.message);
+                    return;
+                }
+
+                var report = data.report;
+
+                // Update Attendance Table
+                var tableBody = document.getElementById("attendanceTable");
+                tableBody.innerHTML = ""; // Clear existing data
+
+                if (report.AttendanceRecords.length === 0) {
+                    tableBody.innerHTML = `<tr><td colspan="2" class="text-danger">No records found</td></tr>`;
+                    return;
+                }
+
+                report.AttendanceRecords.forEach(record => {
+                    var row = `<tr>
+                        <td>${new Date(record.EntryTime).toLocaleDateString()}</td>
+                        <td>${record.Status}</td>
+                    </tr>`;
+                    tableBody.innerHTML += row;
+                });
+            })
+            .catch(error => {
+                document.getElementById("loadingMessage").style.display = "none"; // Hide loading
+                console.error("Error fetching report:", error);
+                alert("An error occurred while fetching the report.");
+            });
+    }
+</script>

@@ -1,0 +1,157 @@
+﻿@{
+    ViewBag.Title = "Admissions";
+    ViewBag.HideBannerImage = true;
+    ViewBag.HideProfileSection = true;
+
+}
+
+<!-- Bootstrap CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+
+<style>
+    body {
+        font-family: 'Arial', sans-serif;
+    }
+
+    /* Hero Section */
+   .hero-section {
+    position: relative;
+    width: 100%;
+    height: 100vh; /* Full-screen height */
+    overflow: hidden;
+    text-align: center;
+    color: white;
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+                url('@Url.Content("~/img/indira.png")') no-repeat center;
+    background-size: cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 50px;
+}
+
+
+    /* Styling for the text */
+    .hero-text {
+        font-size: 3rem;
+        font-weight: bold;
+        margin-bottom: 300px; /* Adjust spacing from the very top */
+    }
+
+    /* Admission Process Section */
+    .admission-process {
+        background: #f8f9fa;
+        padding: 80px 0;
+    }
+
+    .admission-card {
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        max-width: 600px;
+        margin: auto;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+        .admission-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .admission-card p {
+            font-size: 1.2rem;
+            color: #444;
+            margin-bottom: 15px;
+        }
+
+        .admission-card h5 {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #007bff;
+        }
+
+    /* Steps Section */
+    .steps-grid {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+        margin-top: 40px;
+    }
+
+    .step-card {
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        width: 250px;
+        transition: transform 0.3s ease;
+    }
+
+        .step-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+    .step-icon {
+        font-size: 3rem;
+        color: #007bff;
+        margin-bottom: 10px;
+    }
+</style>
+
+<!-- Hero Section -->
+<!-- Admissions Hero Section -->
+<div class="hero-section">
+    <div class="hero-text">Join Our College - Admissions Open</div>
+</div>
+
+<!-- Admission Process Section -->
+<div class="admission-process">
+    <div class="container text-center">
+        <h2 class="fw-bold">Admission Process</h2>
+        <p class="text-muted">Follow these simple steps to secure your seat.</p>
+
+        <div class="steps-grid">
+            <div class="step-card">
+                <div class="step-icon">📄</div>
+                <h5>Step 1</h5>
+                <p>Fill the online application form</p>
+            </div>
+            <div class="step-card">
+                <div class="step-icon">📞</div>
+                <h5>Step 2</h5>
+                <p>Attend the admission counseling session</p>
+            </div>
+            <div class="step-card">
+                <div class="step-icon">🎓</div>
+                <h5>Step 3</h5>
+                <p>Get selected and confirm your admission</p>
+            </div>
+            <div class="step-card">
+                <div class="step-icon">💳</div>
+                <h5>Step 4</h5>
+                <p>Pay fees and receive your admission letter</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Admission Success Stories -->
+<div class="admission-process">
+    <div class="container text-center">
+        <h2 class="fw-bold">Why Choose Us?</h2>
+        <p class="text-muted">Hear from our students who started their journey here.</p>
+
+        <div class="admission-card">
+            <p>"The admission process was smooth, and the faculty guided me at every step. Best decision ever!"</p>
+            <h5>Sakshi Hase</h5>
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>

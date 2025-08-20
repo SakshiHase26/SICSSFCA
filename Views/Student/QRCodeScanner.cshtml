@@ -1,0 +1,96 @@
+﻿@{
+    ViewBag.Title = "QR Code Scanner";
+    ViewBag.HideBannerImage = true;
+    ViewBag.HideProfileSection = true;
+    //ViewData["HideNavbar"] = true;
+    ViewData["HideFooter"] = true;
+}
+
+<video id="preview" width="100%" height="auto"></video>
+@*<button id="scanButton">Scan ID Card</button>*@
+<script src="~/Scripts/jsQR.js"></script>
+
+<script>
+    let video = document.getElementById('preview');
+    let isScanning = true;
+    window.addEventListener('load', startScanner);
+
+    function startScanner() {
+        navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } })
+            .then(function (stream) {
+                video.srcObject = stream;
+                video.setAttribute("playsinline", true);
+                video.play();
+                scanQRCode();
+            })
+            .catch(function (err) {
+                console.error("Error accessing camera: ", err);
+                alert("Camera access is required to scan QR codes.");
+            });
+    }
+
+     // ✅ Add a flag to control scanning
+
+    function scanQRCode() {
+        let canvas = document.createElement("canvas");
+        let context = canvas.getContext("2d");
+
+        function scanFrame() {
+            if (!isScanning) return; // ✅ Stop scanning if already detected
+
+            if (video.readyState === video.HAVE_ENOUGH_DATA) {
+                canvas.width = video.videoWidth;
+                canvas.height = video.videoHeight;
+                context.drawImage(video, 0, 0, canvas.width, canvas.height);
+                let imageData = context.getImageData(0, 0, canvas.width, canvas.height);
+                let code = jsQR(imageData.data, imageData.width, imageData.height);
+
+                if (code) {
+                    isScanning = false; // ✅ Prevent multiple scans
+                    let qrData = code.data.trim();
+                    console.log("Scanned QR Data:", qrData);
+
+                    sendQRCodeDataToServer(qrData);
+                }
+            }
+            requestAnimationFrame(scanFrame);
+        }
+        scanFrame();
+    }
+    function sendQRCodeDataToServer(qrData) {
+        console.log("Sending QR Data:", qrData);
+
+        let requestBody = JSON.stringify({ qrData: qrData });
+        console.log("Request Body:", requestBody); // ✅ Log the exact request being sent
+
+        fetch('/Student/ValidateQRCode', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: requestBody
+        })
+            .then(response => {
+                console.log("Raw Response:", response);
+                if (!response.ok) {
+                    return response.text().then(text => { throw new Error(text); });
+                }
+                return response.json();
+            })
+            .then(data => {
+                console.log("Server Response:", data);
+                alert(data.message); // Show a user-friendly message
+            })
+            .catch(error => {
+                console.error("Fetch error:", error);
+                alert("Error communicating with the server. Please try again.");
+            });
+    }
+
+
+
+
+
+
+</script>
+

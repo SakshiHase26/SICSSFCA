@@ -1,0 +1,14 @@
+﻿<h2>ValidateScannedQRCode</h2>
+
+@using (Html.BeginForm("ValidateScannedQRCode", "Student", FormMethod.Post))
+{
+    <h3>Enter Scanned QR Data</h3>
+    <textarea name="scannedData" rows="6" cols="50"></textarea>
+    <br />
+    <button type="submit">Validate QR Data</button>
+}
+
+@if (!string.IsNullOrEmpty(ViewBag.Message))
+{
+    <p style="color: red; font-weight: bold;">@ViewBag.Message</p>
+}

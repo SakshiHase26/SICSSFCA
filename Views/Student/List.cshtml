@@ -1,0 +1,345 @@
+﻿@model IEnumerable<WebApplication6.Models.StudentModel>
+
+@{
+    ViewBag.Title = "List";
+    ViewBag.HideBannerImage = true;
+    ViewBag.HideProfileSection = true;
+    ViewData["HideNavbar"] = true;
+    ViewData["HideFooter"] = true;
+
+}
+
+
+<link href="~/Content/crudstyle.css" rel="stylesheet" />
+@*<link href="~/Content/Dash1.css" rel="stylesheet" />*@
+<link href="~/Content/l2.css" rel="stylesheet" />
+@Html.Raw(TempData["InsertMsg"])
+@Html.Raw(TempData["DeleteMsg"])
+@Html.Raw(TempData["DeleteErrorMsg"])
+@Html.Raw(TempData["UpdateMsg"])
+<style>
+    .logo {
+        width: 75px;
+        height: 75px;
+        object-fit: contain;
+        margin-left: -30px;
+    }
+</style>
+<body>
+    <div class="navigation">
+        <ul>
+            <li>
+                <a class="navbar-brand" href="/">
+                    <img src="~/img/indira clg logo.jpg" class="logo" alt="ICCS Logo">
+                </a>
+            </li>
+
+            <li>
+                <a href="@Url.Action("AdminArea", "Home")">
+                    <span class="icon i3">
+                        <ion-icon name="home-outline"></ion-icon>
+                    </span>
+                    <span class="title">Dashboard</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="@Url.Action("List", "Student")" class="nav-link">
+                    <span class="icon">
+                        <ion-icon name="people-outline"></ion-icon>
+                    </span>
+                    <span class="title">Students</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="@Url.Action("List", "AccessLogs")" class="nav-link">
+                    <span class="icon">
+                        <ion-icon name="help-outline"></ion-icon>
+                    </span>
+                    <span class="title">AccessLog</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="@Url.Action("List", "Attendance")" class="nav-link">
+                    <span class="icon">
+                        <ion-icon name="settings-outline"></ion-icon>
+                    </span>
+                    <span class="title">Student Attendance</span>
+                </a>
+            </li>
+
+            @*<li>
+                <a href="@Url.Action("QRCodeScanner", "Student")" class="nav-link">
+                    <span class="icon">
+                        <ion-icon name="lock-closed-outline"></ion-icon>
+                    </span>
+                    <span class="title">Scan QR</span>
+                </a>
+            </li>*@
+
+            <li>
+                @using (Html.BeginForm("LogOff", "Account", FormMethod.Post, new { id = "logoutForm" }))
+                {
+                    @Html.AntiForgeryToken()
+                    <a href="javascript:void(0)" onclick="document.getElementById('logoutForm').submit();" class="nav-link">
+                        <span class="icon">
+                            <ion-icon name="log-out-outline"></ion-icon>
+                        </span>
+                        <span class="title">Sign Out</span>
+                    </a>
+                }
+            </li>
+        </ul>
+    </div>
+    <div class="align-items-center mb-3 hbar">
+        <div class="main">
+            <div class="topbar">
+                <div class="toggle menu-btn">
+                    <ion-icon name="menu-outline"></ion-icon>
+                </div>
+
+
+                <div class="profile-section">
+                    <div class="user">
+                        <a class="nav-link" href="@Url.Action("Index", "Manage")"><img src="~/img/customer01.jpg" alt="User Image" class="profile-img" /></a>
+                    </div>
+
+                    <div class="user-info">
+                        @*<span class="greeting">Hello, @User.Identity.Name!</span>*@
+                        <span class="greeting"> <a class="nav-link" href="@Url.Action("Index", "Manage")">Hello @User.Identity.Name!</a></span>
+
+                        <!-- Three Dots Button -->
+                        <div class="dropdown">
+                            <button class="dots-btn" onclick="toggleDropdown()">&#8286;</button>
+                            <div class="dropdown-content" id="dropdownMenu">
+                                <a href="javascript:document.getElementById('logoutForm').submit()">Log Out</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Logout Form -->
+                    <form id="logoutForm" action="@Url.Action("Logout", "Account")" method="post">
+                        @Html.AntiForgeryToken()
+                    </form>
+
+
+                </div>
+            </div>
+        </div>
+
+
+
+
+        <div class="wrapper">
+            <div class="content">
+                <!-- Search Box -->
+                <div class="search-container">
+                    <i class="fa fa-search search-icon"></i>
+                    <input type="text" id="searchInput" class="form-control search-input" placeholder="Search">
+                </div>
+                <div class="table-responsive rounded">
+                    <table class="table table-striped table-bordered mt-5">
+                        <thead>
+                            <tr>
+                                <th>@Html.DisplayNameFor(model => model.Name)</th>
+                                <th>@Html.DisplayNameFor(model => model.Email)</th>
+                                <th>@Html.DisplayNameFor(model => model.PhoneNumber)</th>
+                                @*<th>@Html.DisplayNameFor(model => model.CardID)</th>*@
+                                @*<th>@Html.DisplayNameFor(model => model.CardType)</th>*@
+                                <th>@Html.DisplayNameFor(model => model.IssuedDate)</th>
+                                @*<th>@Html.DisplayNameFor(model => model.IsActive)</th>*@
+                                @*<th>@Html.DisplayNameFor(model => model.CreatedAt)</th>*@
+                                <th>@Html.DisplayNameFor(model => model.ClassName)</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="userTable">
+                            @if (Model.Any())
+                            {
+                                foreach (var item in Model)
+                                {
+                                    <tr>
+                                        <td class="user-name">@Html.DisplayFor(modelItem => item.Name)</td>
+                                        <td class="user-email">@Html.DisplayFor(modelItem => item.Email)</td>
+                                        <td class="user-phone">@Html.DisplayFor(modelItem => item.PhoneNumber)</td>
+                                        @*<td class="user-card">@Html.DisplayFor(modelItem => item.CardID)</td>*@
+                                        @*<td class="user-card-type">
+                                            @(string.IsNullOrEmpty(item.CardType) ? "QR" : item.CardType)
+                                        </td>*@
+
+                                        <td>@Html.DisplayFor(modelItem => item.IssuedDate)</td>
+                                        @*<td>@Html.DisplayFor(modelItem => item.IsActive)</td>*@
+                                        @*<td>@Html.DisplayFor(modelItem => item.CreatedAt)</td>*@
+                                        <td class="user-class">@Html.DisplayFor(modelItem => item.ClassName)</td>
+                                        <td>
+                                            <div class="btn-group" role="group">
+                                                @Html.ActionLink("Edit", "Edit", new { id = item.StudID }, new { @class = "btn btn-sm btn-outline-primary me-2" })
+                                                @Html.ActionLink("Details", "Details", new { id = item.StudID }, new { @class = "btn btn-sm btn-outline-info me-2" })
+                                                @Html.ActionLink("Delete", "Delete", new { id = item.StudID }, new { @class = "btn btn-sm btn-outline-danger me-2", onclick = "return confirm('Are you sure?');" })
+                                                @*<a href="@Url.Action("GetStudentReport", "Student", new { studentId = item.StudID })" class="btn btn-sm btn-outline-info me-2">
+                                                    View Report
+                                                </a>*@
+                                                @Html.ActionLink("Report", "StudentReport", "Student", new { studentId = item.StudID }, new { @class = "btn btn-sm btn-outline-primary me-2" })
+
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="10" class="text-center">No users found.</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="clearfix"></div>
+        <div class="footer-container">
+            <div class="col-md-12 somi bgColor5" style="background: #bfbfbf;">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <p style="margin-bottom: 0;">
+                                © 2025. Indira College of Commerce & Science, Pune. &nbsp;&nbsp;
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                </div>
+                </div>
+                <div class="blackBg1"></div>
+            </div>
+        <script>
+            document.getElementById("searchInput").addEventListener("keyup", function () {
+                let filter = this.value.toLowerCase();
+                let rows = document.querySelectorAll("#userTable tr");
+
+                rows.forEach(row => {
+                    // Get the text content of each column
+                    let name = row.querySelector(".user-name")?.textContent.toLowerCase();
+                    let email = row.querySelector(".user-email")?.textContent.toLowerCase();
+                    let phone = row.querySelector(".user-phone")?.textContent.toLowerCase();
+                    //let cardID = row.querySelector(".user-card")?.textContent.toLowerCase();
+                    // let cardType = row.querySelector(".user-card-type")?.textContent.toLowerCase();
+                    let className = row.querySelector(".user-class")?.textContent.toLowerCase();
+
+                    // If any of the fields match the search term, show the row
+                    if (
+                        name.includes(filter) ||
+                        email.includes(filter) ||
+                        phone.includes(filter) ||
+                        //cardID.includes(filter) ||
+                        //cardType.includes(filter) ||
+                        className.includes(filter)
+                    ) {
+                        row.style.display = "";
+                    } else {
+                        row.style.display = "none";
+                    }
+                });
+            });
+        </script>
+        <script type="module" src="https://cdn.jsdelivr.net/npm/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+        <script nomodule src="https://cdn.jsdelivr.net/npm/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+
+
+
+        <script src="~/Scripts/dash2.js"></script>
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                let toggle = document.querySelector(".toggle");
+                let body = document.querySelector("body");
+
+                toggle.addEventListener("click", function () {
+                    body.classList.toggle("active"); // Ensure CSS handles this class
+                });
+            });
+
+
+
+
+        </script>
+        <script>
+            function toggleDropdown() {
+                document.getElementById("dropdownMenu").classList.toggle("show");
+            }
+
+            // Close dropdown when clicking outside
+            window.onclick = function (event) {
+                if (!event.target.matches('.dots-btn')) {
+                    var dropdowns = document.getElementsByClassName("dropdown-content");
+                    for (var i = 0; i < dropdowns.length; i++) {
+                        var openDropdown = dropdowns[i];
+                        if (openDropdown.classList.contains('show')) {
+                            openDropdown.classList.remove('show');
+                        }
+                    }
+                }
+            };
+
+        </script>
+
+
+        <!-- ====== ionicons ======= -->
+        <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+        <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+
+        <!-- CSS for Styling Search Box -->
+        <style>
+            .search-container {
+                position: relative;
+                width: 300px;
+                max-width: 100%;
+                margin-bottom: 10px;
+                margin-left: 30%;
+            }
+
+            .search-input {
+                width: 100%;
+                padding: 10px 12px 10px 40px;
+                border: 1px solid #ccc;
+                border-radius: 25px;
+                font-size: 16px;
+                transition: all 0.3s ease-in-out;
+            }
+
+                .search-input:focus {
+                    border-color: #007bff;
+                    box-shadow: 0px 0px 5px rgba(0, 123, 255, 0.5);
+                    outline: none;
+                }
+
+            .search-icon {
+                position: absolute;
+                left: 12px;
+                top: 50%;
+                transform: translateY(-50%);
+                font-size: 18px;
+                color: #aaa;
+            }
+
+
+
+            .content {
+                margin-left: 280px; /* Same as the width of navigation */
+                padding: 20px;
+                width: calc(100% - 260px);
+            }
+            .logo {
+                width: 75px;
+                height: 75px;
+                object-fit: contain;
+                margin-left: -30px;
+            }
+        </style>
+
+        <!-- Font Awesome for Search Icon -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</body>

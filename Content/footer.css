@@ -1,0 +1,244 @@
+﻿/* General Styling */
+body, html {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    height: 100%;
+}
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+.content {
+    flex: 1;
+}
+.footer-container {
+    flex-shrink: 0;
+}
+@media screen and (max-width: 768px) {
+    .col-md-3 {
+        width: 100%;
+        text-align: center;
+    }
+
+    .imgSocialIcon {
+        margin: 5px;
+    }
+}
+
+/* Footer Background */
+.somi.bgColor5 {
+    background: #bfbfbf;
+    text-align: center;
+    padding: 10px 0;
+    color: #333;
+    width: 100%;
+}
+
+/* Footer Container */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Footer Columns */
+.col-md-3 {
+    width: 25%;
+    float: left;
+    padding: 15px;
+}
+
+/* Headings */
+.titleNewNLine, .whiteText {
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+
+/* Text Styling */
+p {
+    margin: 8px 0;
+}
+
+/* Links */
+a {
+    color: #fff;
+    text-decoration: none;
+}
+
+    a:hover {
+        text-decoration: underline;
+    }
+
+/* Contact Details */
+ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+li {
+    margin-bottom: 8px;
+}
+
+/* Social Media Icons */
+.imgSocialIcon {
+    width: 24px;
+    height: 24px;
+    margin-right: 10px;
+}
+
+/* Footer Logo */
+.img_res {
+    max-width: 150px;
+}
+
+/* Bottom Footer */
+.somi.bgColor5 {
+    background: #bfbfbf;
+    text-align: center;
+    padding: 10px 0;
+    color: #333;
+}
+
+/* Enquire Now Button */
+.enquire-now {
+    position: fixed;
+    right: 0;
+    top: 50%;
+    background: #f4b400;
+    padding: 10px 15px;
+    color: #fff;
+    transform: rotate(-90deg);
+    transform-origin: right bottom;
+    font-weight: bold;
+}
+
+/* Responsive Design */
+@media screen and (max-width: 768px) {
+    .col-md-3 {
+        width: 100%;
+        text-align: center;
+    }
+
+    .imgSocialIcon {
+        margin: 5px;
+    }
+}
+.link-style {
+    color: #fff;
+    text-decoration: none;
+}
+
+    .link-style:hover {
+        text-decoration: underline;
+    }
+.somi.bgColor4 {
+    background: #27626e; /* Background color as per reference */
+    color: white;
+    padding: 40px 20px;
+}
+
+.footer-title {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.footer p, .footer a {
+    font-size: 14px;
+    color: white;
+    text-decoration: none;
+}
+
+    .footer a:hover {
+        text-decoration: underline;
+    }
+
+.footer ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+   
+      
+  .footer-links div{
+  display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-align: left;
+}
+/* Increase logo size */
+.footer-logo {
+    width: 250px; /* Adjust as needed */
+    height: auto;
+}
+
+
+.social-icons {
+    display: flex;
+    gap: 10px;
+    justify-content: left;
+    margin-top: 10px;
+    margin-left:10px;
+}
+
+    .social-icons img {
+        width: 30px; /* Adjust for larger icons */
+        height: 30px;
+        margin: 5px; /* Add some spacing */
+    }
+
+
+.enquiry-btn {
+    position: fixed;
+    right: 20px;
+    top: 50%;
+    background: #f4a42d;
+    color: white;
+    padding: 10px;
+    border-radius: 5px;
+    text-decoration: none;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-weight: bold;
+}
+/* Responsive Design */
+@media (max-width: 768px) {
+    .footer .row {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-start; /* Align content to the left */
+    }
+
+    .social-icons {
+        justify-content: center;
+    }
+
+    .enquire-now {
+        right: 5px;
+    }
+}
+.footer .col-md-3 {
+    text-align: left;
+}
+.footer .text-center {
+    text-align: left !important;
+}
+.col-md-3 {
+    width: 25%;
+    float: left;
+    padding: 15px;
+    text-align:left;
+}

@@ -1,0 +1,84 @@
+﻿<div class="container mt-4">
+    <h3 class="text-center">Your Attendance Report</h3>
+
+    <div class="card stylish-card">
+        <h4 class="text-center mb-3">
+            <strong>Student:</strong> <span id="studentName"></span>
+        </h4>
+        <div class="row">
+            <div class="col-md-6">
+                <p><strong>Class:</strong> <span id="studentClass"></span></p>
+            </div>
+            <div class="col-md-6">
+                <p><strong>Total Present Days:</strong> <span id="totalPresent"></span></p>
+            </div>
+            <div class="col-md-6">
+                <p><strong>Total Working Days:</strong> <span id="totalDays"></span></p>
+            </div>
+            <div class="col-md-6">
+                <p><strong>Attendance Percentage:</strong> <span id="attendancePercentage"></span></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Attendance Records -->
+    <h3 class="text-center mt-5 mb-3">Attendance Records</h3>
+    <p id="loadingMessage" class="text-center text-info" style="display: none;">Loading...</p>
+
+    <div class="table-responsive">
+        <table class="table stylish-table text-center">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody id="attendanceTable"></tbody>
+        </table>
+    </div>
+</div>
+<script>
+    function loadStudentReport() {
+        fetch('/Student/GetStudrepo')
+            .then(response => response.json())
+            .then(data => {
+                if (!data.success) {
+                    alert(data.message);
+                    return;
+                }
+
+                var report = data.report;
+
+                // 📝 Update UI with Student Report Data
+                document.getElementById("studentName").innerText = report.StudentName;
+                document.getElementById("studentClass").innerText = report.Class;
+                document.getElementById("totalPresent").innerText = report.TotalPresentDays;
+                document.getElementById("totalDays").innerText = report.TotalWorkingDays;
+                document.getElementById("attendancePercentage").innerText = report.AttendancePercentage + "%";
+
+                // 📝 Update Attendance Table
+                var tableBody = document.getElementById("attendanceTable");
+                tableBody.innerHTML = ""; // Clear previous records
+
+                if (report.AttendanceRecords.length === 0) {
+                    tableBody.innerHTML = `<tr><td colspan="2" class="text-danger">No records found</td></tr>`;
+                    return;
+                }
+
+                report.AttendanceRecords.forEach(record => {
+                    var row = `<tr>
+                        <td>${new Date(record.EntryTime).toLocaleDateString()}</td>
+                        <td>${record.Status}</td>
+                    </tr>`;
+                    tableBody.innerHTML += row;
+                });
+            })
+            .catch(error => {
+                console.error("Error fetching report:", error);
+                alert("An error occurred while fetching the report.");
+            });
+    }
+
+    // 🔄 Load Report on Page Load
+    window.onload = loadStudentReport;
+</script>

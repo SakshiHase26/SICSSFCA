@@ -1,0 +1,59 @@
+﻿@model WebApplication6.Models.AccessLogsModel
+
+@{
+    ViewBag.Title = "Details";
+    ViewBag.HideBannerImage = true;
+}
+
+<h2>Details</h2>
+
+<div>
+    <h4>AccessLogsModel</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.LogID)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.LogID)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.CardID)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.CardID)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.ClassName)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.ClassName)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.LogTime)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.LogTime)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Status)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Status)
+        </dd>
+
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { /* id = Model.PrimaryKey */ }) |
+    @Html.ActionLink("Back to List", "List")
+</p>

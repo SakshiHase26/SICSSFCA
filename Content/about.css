@@ -1,0 +1,85 @@
+﻿/* Container for the profile cards */
+.profile-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    background-color: #f5f5f5;
+    padding: 20px;
+}
+
+/* Individual profile card */
+.profile-card {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    text-align: center;
+    width: 300px;
+    transition: transform 0.3s ease-in-out;
+}
+
+    .profile-card:hover {
+        transform: translateY(-5px);
+    }
+
+    /* Profile image */
+    .profile-card img {
+        width: 100%;
+        height: auto;
+        border-bottom: 2px solid #ddd;
+    }
+
+/* Profile details */
+.profile-info {
+    padding: 15px;
+}
+
+    .profile-info h3 {
+        margin: 10px 0 5px;
+        font-size: 18px;
+        color: #333;
+        font-weight: bold;
+    }
+
+    .profile-info p {
+        font-size: 14px;
+        color: #666;
+        margin-bottom: 10px;
+    }
+
+/* Social media icons */
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding: 10px 0;
+}
+
+    .social-links a {
+        text-decoration: none;
+        color: white;
+        background: #0077b5;
+        padding: 8px;
+        border-radius: 5px;
+        transition: 0.3s;
+    }
+
+        .social-links a:hover {
+            background: #005582;
+        }
+
+/* Enquiry button */
+.enquiry-btn {
+    position: fixed;
+    right: 20px;
+    top: 50%;
+    background: #f4a42d;
+    color: white;
+    padding: 10px;
+    border-radius: 5px;
+    text-decoration: none;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-weight: bold;
+}

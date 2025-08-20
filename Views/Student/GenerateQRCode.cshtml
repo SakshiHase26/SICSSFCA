@@ -1,0 +1,66 @@
+﻿
+@{
+    ViewBag.Title = "GenerateQRCode";
+}
+
+<h2>GenerateQRCode</h2>
+
+@*<h2>QR Code for Student</h2>*@
+@*<img src="@ViewBag.QRCodePath" alt="Student QR Code">
+    <a href="@ViewBag.QRCodePath" download>Download QR Code</a>*@
+
+<img id="qrImage" src="" alt="Generated QR Code" width="200">
+
+
+<script>
+    @*let userCardId = "@Model.CardID";  // Ensure this is the correct value
+
+fetch('/Student/GenerateQRCode?cardId=' + userCardId)
+    .then(response => response.json())
+    .then(data => {
+        if (data.error) {
+            console.error("Error:", data.error);
+            return;
+        }
+        document.getElementById('qrImage').src = data.url;
+    })
+    .catch(error => console.error("Fetch error:", error));*@
+
+    @*let userCardId = "@Model.CardID";  // Ensure it's the correct value
+
+fetch('/Student/GenerateQRCode?cardId=' + encodeURIComponent(userCardId))
+    .then(response => {
+        if (!response.ok) {
+            throw new Error("HTTP error " + response.status);
+        }
+        return response.json();
+    })
+    .then(data => {
+        if (data.error) {
+            console.error("Error:", data.error);
+            return;
+        }
+        document.getElementById('qrImage').src = data.url;
+    })
+    .catch(error => console.error("Fetch error:", error));*@
+let userCardId = "@Model.CardID";  // Ensure this is correctly set
+console.log("Sending CardID:", userCardId);  // Debugging
+
+fetch('/Student/GenerateQRCode?cardId=' + encodeURIComponent(userCardId))
+    .then(response => response.json())
+    .then(data => {
+        console.log("Response:", data);
+        if (data.error) {
+            console.error("Error:", data.error);
+            return;
+        }
+        document.getElementById('qrImage').src = data.url;
+    })
+    .catch(error => console.error("Fetch error:", error));
+
+
+
+
+
+</script>
+

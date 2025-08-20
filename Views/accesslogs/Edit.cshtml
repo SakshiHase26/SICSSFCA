@@ -1,0 +1,69 @@
+﻿@model WebApplication6.Models.AccessLogsModel
+
+@{
+    ViewBag.Title = "Edit";
+    ViewBag.HideBannerImage = true;
+}
+
+@* Add the necessary link to your custom stylesheet *@
+<link href="~/Content/customstyles.css" rel="stylesheet" />
+<link href="~/Content/EditAccesslog.css" rel="stylesheet" />
+
+<div class="d-flex justify-content-center align-items-center" style="min-height: 100vh;">
+    <div class="card shadow p-4" style="width: 400px; border-radius: 10px;">
+        <h2 class="text-center mb-4">Edit Access Log</h2>
+
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+
+            <div class="form-container">
+                @*<h4>AccessLogsModel</h4>*@
+
+                @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+                <div class="form-group mb-3">
+                    @Html.LabelFor(model => model.LogID, htmlAttributes: new { @class = "control-label" })
+                    @Html.EditorFor(model => model.LogID, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.LogID, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="form-group mb-3">
+                    @Html.LabelFor(model => model.CardID, htmlAttributes: new { @class = "control-label" })
+                    @Html.EditorFor(model => model.CardID, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.CardID, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="form-group mb-3">
+                    @Html.LabelFor(model => model.ClassName, htmlAttributes: new { @class = "control-label" })
+                    @Html.EditorFor(model => model.ClassName, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.ClassName, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="form-group mb-3">
+                    @Html.LabelFor(model => model.LogTime, htmlAttributes: new { @class = "control-label" })
+                    @Html.EditorFor(model => model.LogTime, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.LogTime, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="form-group mb-3">
+                    @Html.LabelFor(model => model.Status, htmlAttributes: new { @class = "control-label" })
+                    @Html.EditorFor(model => model.Status, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.Status, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="form-group text-center">
+                    <input type="submit" value="Save" class="btn btn-primary btn-block" />
+                </div>
+            </div>
+        }
+
+        <div class="text-center mt-3">
+            @Html.ActionLink("Back to List", "List", new { @class = "btn btn-secondary" })
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

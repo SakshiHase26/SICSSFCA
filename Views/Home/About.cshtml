@@ -1,0 +1,173 @@
+﻿@{
+    ViewBag.Title = "About Us";
+    ViewBag.HideBannerImage = true;
+    ViewBag.HideProfileSection = true;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- Bootstrap CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    html, body {
+        overflow-x: hidden;
+    }
+
+
+    .hero-section, .hero-image {
+        position: relative;
+        width: 100%;
+        height: auto;
+        z-index: 1;
+    }
+
+    .container {
+        max-width: 100%;
+    }
+    .college-image {
+    position: relative;
+    width: 100%;
+    height: auto;
+    z-index: 1;
+}
+
+    .hero-text {
+        position: absolute;
+        top: 20%;
+        left: 50%;
+        transform: translateX(-50%);
+        color: #00796b;
+        font-size: 3rem;
+        font-weight: bold;
+        text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Trustees Section */
+    .trustee-card {
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        overflow: hidden;
+        text-align: center;
+    }
+
+        .trustee-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Ensure images maintain aspect ratio */
+        .trustee-card img {
+            width: 100%;
+            height: auto;
+            max-height: 400px; /* Adjust as needed */
+            object-fit: contain; /* Prevents cropping */
+            border-radius: 10px 10px 0 0;
+            background-color: #f8f9fa;
+        }
+
+        .trustee-card .card-body {
+            padding: 20px;
+        }
+
+        .trustee-card h5 {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .trustee-card p {
+            color: gray;
+            font-size: 16px;
+        }
+
+
+    .hero-section {
+        position: relative;
+        width: 100vw; /* Full viewport width */
+        height: 100vh; /* Full viewport height */
+        overflow: hidden;
+    }
+
+        .hero-section img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Ensures full coverage without distortion */
+        }
+
+    .hero-text {
+        position: absolute;
+/*        top: 50%;*/
+        left: 50%;
+        transform: translate(-50%, -50%);
+        color: #00796b;
+        font-size: 3rem;
+        font-weight: bold;
+        text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+        text-align: center;
+        width: 100%;
+    }
+
+</style>
+
+<!-- Hero Section -->
+<div class="hero-section">
+    <img src="~/img/indira.png" alt="College Image">
+    <div class="hero-text">Welcome to our College</div>
+</div>
+
+<!-- About Section -->
+<div class="container-fluid my-5">
+    <div class="text-center">
+        <p style="text-align:justify;">The Shree Chanakya Education Society (SCES) was established in February 1994, under the visionary leadership of Dr. Tarita Shankar, with the aim of providing top quality post-graduate education in the ﬁelds of Business Management, International Business and Information Technology. By consistently providing quality education over the past few decades, institutes at Indira Group is now considered as one of the best institutes in Pune. At a time when India was struggling to put its economy back on its feet, after the nation having pawned the “family jewels” just to keep aﬂoat, Dr. Tarita Shankar sensed that education too would have to become more broad based and more vocational in nature if India was to stand up to the world competition in quality and price for its products, The then Finance Minister had prescribed for the economy and so, in 1994, began a saga of growth and quality in education; a story that is just reaching its zenith with 13 full ﬂedged Institutes registering a strong presence on Pune’s educational horizon. Since inception, the Institutes managed by SCES, have maintained high academic standards and have successfully provided trained manpower to the industrial and services sector of the country. These institutes are now listed amongst the top colleges not just in Pune, but also in Maharashtra and India. With a modest strength of 60 students pursuing a single course, SCES has grown steadily and today boasts of 13 Institutes, having more than 18000 students from all over India pursuing multi-disciplinary, graduate & post-graduate programs. The objective of the institute is providing ‘Management education in a corporate environment’, has been possible due to the sincere and dedicated efforts of the members of SCES, who have invaluable experience in varied areas like academics, industry, service and social-world.</p>
+
+        <h2 class="fw-bold">Board of Trustees</h2>
+        <p class="text-muted">Managing Committee Members/Trustees of ‘Shree Chanakya Education Society’</p>
+    </div>
+
+    <div class="row justify-content-center">
+        <!-- Trustee 1 -->
+        <div class="col-md-4 mb-4">
+            <div class="card trustee-card">
+                <img src="~/img/sarita_shankar.jpeg" class="card-img-top" alt="Smt. Sarita Shankar Wakalkar">
+                <div class="card-body">
+                    <h5>Smt. Sarita Shankar Wakalkar</h5>
+                    <p>President</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Trustee 2 -->
+        <div class="col-md-4 mb-4">
+            <div class="card trustee-card">
+                <img src="~/img/Sandeep-Gaekwad.jpg" class="card-img-top" alt="Mr. Sandeep Prabhakar Gaekwad">
+                <div class="card-body">
+                    <h5>Mr. Sandeep Prabhakar Gaekwad</h5>
+                    <p>Vice – President</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Trustee 3 -->
+        <div class="col-md-4 mb-4">
+            <div class="card trustee-card">
+                <img src="~/img/Tarita.jpeg" class="card-img-top" alt="Dr. Tarita Shankar">
+                <div class="card-body">
+                    <h5>Dr. Tarita Shankar</h5>
+                    <p>Chairperson & Chief Mentor</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>

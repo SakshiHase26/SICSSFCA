@@ -1,0 +1,82 @@
+﻿@model WebApplication6.Models.StudentModel
+@{
+    ViewBag.Title = "Details";
+    ViewBag.HideBannerImage = true;
+    ViewBag.HideProfileSection = true;
+}
+<link href="~/Content/crudstyle.css" rel="stylesheet" />
+
+<div class="d-flex justify-content-center align-items-center" style="min-height: 100vh;">
+    <div id="printArea" class="card shadow p-4 text-center" style="width: 400px; border-radius: 15px;">
+        <div class="position-relative d-flex justify-content-center mb-0" style="min-height: 200px;">
+            <!-- QR Code Image at the Top Right -->
+            <img id="qrImage" src="" alt="Generated QR Code"
+                 style="width: 75px; height: 75px; position: absolute; top: 0; right: 0; border: 2px solid #ddd; border-radius: 10px;" />
+
+            @if (!string.IsNullOrEmpty(Model.ImagePath))
+            {
+                <img src="@Url.Content("~/" + Model.ImagePath)" alt="User Image"
+                     class="img-fluid"
+                     style="width: 150px; height: 150px; object-fit: cover; border: 2px solid #ddd; border-radius: 7px;" />
+            }
+            else
+            {
+                <img src="@Url.Content("~/img/default-placeholder.png")" alt="Default Image"
+                     class="img-fluid"
+                     style="width: 150px; height: 150px; object-fit: cover; border: 2px solid #ddd; border-radius: 10px;" />
+            }
+        </div>
+
+        <h3 class="mb-3 ">Student Details</h3>
+
+        <dl class="row text-center">
+            <dt class="col-sm-5 font-weight-bold">Name:</dt>
+            <dd class="col-sm-7">@Html.DisplayFor(m => m.Name)</dd>
+
+            <dt class="col-sm-5 font-weight-bold">Phone:</dt>
+            <dd class="col-sm-7">@Html.DisplayFor(m => m.PhoneNumber)</dd>
+
+            <dt class="col-sm-5 font-weight-bold">Issued Date:</dt>
+            <dd class="col-sm-7">@Html.DisplayFor(m => m.IssuedDate)</dd>
+
+            <dt class="col-sm-5 font-weight-bold">Class Name:</dt>
+            <dd class="col-sm-7">@Html.DisplayFor(m => m.ClassName)</dd>
+        </dl>
+
+        <div class="row no-print mt-3">
+            <div class="col text-center">
+                @Html.ActionLink("Edit", "Edit", new { id = Model.StudID }, new { @class = "btn btn-primary btn-sm mr-2" })
+                @Html.ActionLink("Back to List", "List", null, new { @class = "btn btn-secondary btn-sm" })
+                <button onclick="printCard()" class="btn btn-success btn-sm ml-2">Print as PDF</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+ let userCardId = "@Model.CardID";  // Ensure this is correctly set
+console.log("Sending CardID:", userCardId);  // Debugging
+
+fetch('/Student/GenerateQRCode?cardId=' + encodeURIComponent(userCardId))
+    .then(response => response.json())
+    .then(data => {
+        console.log("Response:", data);
+        if (data.error) {
+            console.error("Error:", data.error);
+            return;
+        }
+        document.getElementById('qrImage').src = data.url;
+    })
+    .catch(error => console.error("Fetch error:", error));
+
+function printCard() {
+    // Hide buttons during print
+    document.querySelectorAll('.no-print').forEach(el => el.style.display = 'none');
+
+    // Print content
+    window.print();
+
+    // Show buttons again after printing
+    document.querySelectorAll('.no-print').forEach(el => el.style.display = '');
+}
+</script>

@@ -1,0 +1,174 @@
+﻿@using Microsoft.AspNet.Identity
+<link href="~/Content/Dash1.css" rel="stylesheet" />
+
+
+@if (User.IsInRole("Admin"))
+{
+
+    <div class="navigation">
+        <ul>
+            <li>
+                <a class="navbar-brand" href="/">
+                    <img src="~/img/indira clg logo.jpg" class="logo" alt="ICCS Logo">
+                </a>
+            </li>
+
+            <li>
+                <a href="#">
+                    <span class="icon">
+                        <ion-icon name="home-outline"></ion-icon>
+                    </span>
+                    <span class="title">Dashboard</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="@Url.Action("List", "Student")" class="nav-link">
+                    <span class="icon">
+                        <ion-icon name="people-outline"></ion-icon>
+                    </span>
+                    <span class="title">Students</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="@Url.Action("List", "AccessLogs")" class="nav-link">
+                    <span class="icon">
+                        <ion-icon name="help-outline"></ion-icon>
+                    </span>
+                    <span class="title">AccessLog</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="@Url.Action("List", "Attendance")" class="nav-link">
+                    <span class="icon">
+                        <ion-icon name="settings-outline"></ion-icon>
+                    </span>
+                    <span class="title">Student Attendance</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="@Url.Action("QRCodeScanner", "Student")" class="nav-link">
+                    <span class="icon">
+                        <ion-icon name="lock-closed-outline"></ion-icon>
+                    </span>
+                    <span class="title">Scan QR</span>
+                </a>
+            </li>
+
+            <li>
+                @using (Html.BeginForm("LogOff", "Account", FormMethod.Post, new { id = "logoutForm" }))
+                {
+                    @Html.AntiForgeryToken()
+                    <a href="javascript:void(0)" onclick="document.getElementById('logoutForm').submit();" class="nav-link">
+                        <span class="icon">
+                            <ion-icon name="log-out-outline"></ion-icon>
+                        </span>
+                        <span class="title">Sign Out</span>
+                    </a>
+                }
+            </li>
+        </ul>
+    </div>
+
+    <!-- ========================= Main ==================== -->
+    <div class="main">
+        <div class="topbar">
+            <div class="toggle menu-btn">
+                <ion-icon name="menu-outline"></ion-icon>
+            </div>
+
+            <div class="profile-section">
+                @*<div class="user">
+                        <a class="nav-link" href="@Url.Action("Index", "Manage")">
+                            <img src="~/img/customer01.jpg" alt="User Image" class="profile-img" />
+                        </a>
+                    </div>*@
+
+                <div class="user-info">
+                    <span class="greeting">
+                        <a class="nav-link" href="@Url.Action("Index", "Manage")">Hello @User.Identity.Name!</a>
+                    </span>
+
+                    <div class="dropdown">
+                        <button class="dots-btn" onclick="toggleDropdown()">&#8286;</button>
+                        <div class="dropdown-content" id="dropdownMenu">
+                            <a href="javascript:document.getElementById('logoutForm').submit()">Log Out</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- ======================= Cards ================== -->
+    @*<div class="cardBox">
+            <div class="card">
+                <div>
+                    <div class="numbers" id="totalUsers">@ViewBag.TotalUsers</div>
+                    <div class="cardName">Users</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div>
+                    <div class="numbers" id="totalIDCards">@ViewBag.TotalLog</div>
+                    <div class="cardName">ID Cards</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div>
+                    <div class="numbers" id="totalAttendance">@ViewBag.TotalAttendance</div>
+                    <div class="cardName">Attendance</div>
+                </div>
+            </div>
+        </div>*@
+    @*</div>*@
+    <!-- =========== Scripts =========  -->
+    <script src="~/Scripts/dash.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+                function refreshDashboard() {
+                    $.ajax({
+                        url: '@Url.Action("GetDashboardCounts", "Dashboard")',
+                        type: 'GET',
+                        success: function (data) {
+                            $("#totalUsers").text(data.totalUsers);
+                            $("#totalIDCards").text(data.totalIDCards);
+                            $("#totalAttendance").text(data.totalAttendance);
+                        }
+                    });
+                }
+
+                setInterval(refreshDashboard, 5000);
+    </script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            let toggle = document.querySelector(".toggle");
+            let body = document.querySelector("body");
+
+            toggle.addEventListener("click", function () {
+                body.classList.toggle("active");
+            });
+        });
+
+        function toggleDropdown() {
+            document.getElementById("dropdownMenu").classList.toggle("show");
+        }
+
+        window.onclick = function (event) {
+            if (!event.target.matches('.dots-btn')) {
+                var dropdowns = document.getElementsByClassName("dropdown-content");
+                for (var i = 0; i < dropdowns.length; i++) {
+                    var openDropdown = dropdowns[i];
+                    if (openDropdown.classList.contains('show')) {
+                        openDropdown.classList.remove('show');
+                    }
+                }
+            }
+        };
+    </script>
+}
